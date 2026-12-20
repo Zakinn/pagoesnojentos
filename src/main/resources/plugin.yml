@@ -1,0 +1,45 @@
+name: ClassesVidas
+version: 1.0.0
+main: br.com.classesvidas.ClassesVidas
+api-version: '1.20'
+description: Sistema independente de classes (Sobrevivente/Pagao), vidas, transferencia de vidas, scoreboard, cores, /nick, Tab oculto e spawns.
+commands:
+  darvida:
+    description: Doa 1 vida sua para outro Sobrevivente.
+    aliases: [enviarvida]
+    usage: /darvida <jogador>
+  vida:
+    description: Gerencia vidas dos jogadores (Admin para add/remove/set).
+    aliases: [vidas]
+    usage: /vida <add|remove|set|ver> [jogador] [quantidade]
+  classe:
+    description: Gerencia ou consulta classes Sobrevivente/Pagao (Admin para set).
+    aliases: [setclasse]
+    usage: /classe <set|ver> <jogador> [sobrevivente|pagao] [vidas]
+  nick:
+    description: Altera o nick exibido de um jogador.
+    usage: /nick <NovoNick|reset> ou /nick <jogador> <NovoNick|reset>
+    permission: classesvidas.nick
+  setspawnsobrevivente:
+    description: Define o spawn principal dos Sobreviventes (igreja).
+    aliases: [setspawnigreja]
+    usage: /setspawnsobrevivente
+    permission: classesvidas.admin
+  setspawnpagao:
+    description: Define o spawn principal dos Pagaos/Corrompidos.
+    usage: /setspawnpagao
+    permission: classesvidas.admin
+  spawn:
+    description: Teleporta para o spawn da sua classe.
+    usage: /spawn
+  classesreload:
+    description: Recarrega o config.yml do ClassesVidas (Admin).
+    usage: /classesreload
+    permission: classesvidas.admin
+permissions:
+  classesvidas.admin:
+    description: Permite gerenciar classes, vidas, spawns, nicks de terceiros e recarregar o plugin.
+    default: op
+  classesvidas.nick:
+    description: Permite usar o comando /nick para alterar o proprio nick.
+    default: true

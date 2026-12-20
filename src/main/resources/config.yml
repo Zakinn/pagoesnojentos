@@ -1,0 +1,75 @@
+# Configuracao do ClassesVidas v1.0 (Independente do NomePermanente)
+
+nick:
+  # Se false, apenas admins (OP / classesvidas.admin) podem usar /nick
+  permitir-jogadores: true
+  tamanho-minimo: 3
+  tamanho-maximo: 16
+  regex-permitido: "^[\\p{L}0-9_ ]+$"
+
+tab:
+  # Esconde os nicks na lista do Tab sem deixar os jogadores invisiveis no mundo
+  esconder-nicks: true
+  # Texto exibido no lugar do nome no Tab
+  texto-oculto: " "
+
+classes:
+  vidas-iniciais: 3
+  max-vidas: 3
+  # Permitir que um sobrevivente doe vida para outro com /darvida <jogador>
+  permitir-doar-vida: true
+  sobrevivente:
+    nome: "Sobrevivente"
+    cor: "&a"
+    objetivo: "Fuja dos pagãos!"
+  pagao:
+    nome: "Pagão"
+    cor: "&4"
+    objetivo: "Mate os sobreviventes!"
+
+spawn:
+  # Se true, pagaos renascem em local aleatorio seguro fora do raio da igreja
+  # Se false, renascem no spawn definido com /setspawnpagao
+  pagao-aleatorio: true
+  raio-exclusao-igreja: 80
+  raio-maximo-pagao: 600
+  permitir-comando-spawn: true
+
+scoreboard:
+  ativo: true
+  titulo: "&6&lSTATUS DO JOGADOR"
+  separador: "&7&m----------------"
+
+# Todas as mensagens sao personalizaveis (use & para cores). Depois de editar, rode /classesreload
+mensagens:
+  perdeu-vida: "&cVocê perdeu 1 vida! Vidas restantes: &f%vidas%/%max%"
+  virou-pagao-chat: "&4&lVOCÊ PERDEU TODAS AS VIDAS! &cAgora você é um &4&lPAGÃO&c! Seu objetivo é &4matar todos os sobreviventes&c."
+  virou-pagao-broadcast: "&4&l%jogador% &ccaiu na corrupção e agora é um &4&lPAGÃO&c!"
+  virou-pagao-titulo: "&4&lVOCÊ VIROU PAGÃO!"
+  virou-pagao-subtitulo: "&cMate todos os sobreviventes!"
+  virou-sobrevivente-chat: "&a&lVocê agora é um &2&lSOBREVIVENTE&a! Você tem &f%vidas%/%max% vidas&a. Fuja dos pagãos!"
+  virou-sobrevivente-titulo: "&a&lSOBREVIVENTE"
+  virou-sobrevivente-subtitulo: "&aFuja dos pagãos!"
+
+  doar-desativado: "&cA transferência de vidas está desativada no servidor."
+  doar-apenas-sobrevivente: "&cApenas &aSobreviventes &cpodem doar vidas."
+  doar-si-mesmo: "&cVocê não pode doar uma vida para si mesmo."
+  doar-sem-vidas-sobrando: "&cVocê precisa ter mais de &f1 vida &cpara poder doar uma!"
+  doar-alvo-pagao: "&cVocê só pode doar vidas para outro &aSobrevivente&c!"
+  doar-alvo-cheio: "&c%alvo% já está com o máximo de vidas (&f%max%&c)."
+  doar-sucesso-remetente: "&aVocê doou &c1 vida &apara &f%alvo%&a! Suas vidas: &f%vidas%/%max%"
+  doar-sucesso-destinatario: "&aVocê recebeu &c1 vida &ade &f%doador%&a! Suas vidas: &f%vidas%/%max%"
+
+  nick-alterado: "&aSeu nick foi alterado para %cor%%nick%&a!"
+  nick-alterado-outro: "&aNick de &f%alvo% &aalterado para %cor%%nick%&a!"
+  nick-resetado: "&aSeu nick foi resetado para &f%nick%&a."
+  nick-resetado-outro: "&aNick de &f%alvo% &aresetado!"
+  nick-sem-permissao: "&cVocê não tem permissão para usar /nick."
+  tamanho-invalido: "&cO nick precisa ter entre &f%min%&c e &f%max%&c caracteres."
+  caracteres-invalidos: "&cUse apenas letras, números, espaços ou underline (_)."
+
+  spawn-sobrevivente-salvo: "&aSpawn dos &2Sobreviventes (Igreja) &asalvo na sua posição atual!"
+  spawn-pagao-salvo: "&aSpawn dos &4Pagãos/Corrompidos &asalvo na sua posição atual!"
+  spawn-teleporte: "&aTeleportado para o spawn da sua classe (%cor%%classe%&a)."
+  spawn-nao-configurado: "&cO spawn da sua classe ainda não foi configurado por um admin."
+  spawn-comando-desativado: "&cO comando /spawn está desativado."
