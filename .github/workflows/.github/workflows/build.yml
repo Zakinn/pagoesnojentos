@@ -1,0 +1,38 @@
+name: Build ClassesVidas
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Compilar com Maven
+        run: |
+          POM=$(find . -name "pom.xml" | head -n 1)
+          if [ -z "$POM" ]; then
+            echo "ERRO: pom.xml não encontrado no repositório!"
+            exit 1
+          fi
+          DIR=$(dirname "$POM")
+          echo "Compilando em: $DIR"
+          cd "$DIR"
+          mvn clean package --batch-mode
+
+      - name: Enviar JAR gerado
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClassesVidas-1.20.1
+          path: "**/target/*.jar"
